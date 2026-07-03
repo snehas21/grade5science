@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Countries & Capitals Trivia</title>
+  <title>Grade 5 Science Trivia</title>
   <style>
     * {
       box-sizing: border-box;
@@ -11,161 +11,222 @@
       padding: 0;
     }
 
+    :root {
+      --pink:   #ff6bcb;
+      --orange: #ff9f43;
+      --yellow: #ffd93d;
+      --teal:   #22d3c7;
+      --purple: #6a5cff;
+      --blue:   #4dabf7;
+      --green:  #51cf66;
+      --red:    #ff6b6b;
+      --ink:    #23233a;
+    }
+
     body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      font-family: 'Segoe UI Rounded', 'Comic Sans MS', 'Chalkboard SE', 'Trebuchet MS', sans-serif;
+      background: linear-gradient(120deg, var(--purple), var(--pink), var(--orange), var(--teal), var(--blue));
+      background-size: 400% 400%;
+      animation: gradientShift 16s ease infinite;
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 20px;
+      color: var(--ink);
     }
 
-    .container {
-      width: 100%;
-      max-width: 700px;
+    @keyframes gradientShift {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
     }
+
+    .container { width: 100%; max-width: 720px; }
 
     /* ── SCREEN PANELS ── */
     .screen {
       display: none;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.97);
+      border: 4px solid rgba(255, 255, 255, 0.6);
+      border-radius: 28px;
       padding: 40px 36px;
-      backdrop-filter: blur(12px);
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 20px 60px rgba(30, 20, 60, 0.35);
       animation: fadeIn 0.4s ease;
     }
 
     .screen.active { display: block; }
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(20px); }
-      to   { opacity: 1; transform: translateY(0); }
+      from { opacity: 0; transform: translateY(20px) scale(0.98); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    /* ── WELCOME SCREEN ── */
+    /* ── WELCOME / SETUP SCREEN ── */
     .welcome-icon {
       font-size: 72px;
       text-align: center;
-      margin-bottom: 16px;
+      margin-bottom: 10px;
       animation: bounce 1.5s infinite;
     }
 
     @keyframes bounce {
-      0%, 100% { transform: translateY(0); }
-      50%       { transform: translateY(-10px); }
+      0%, 100% { transform: translateY(0) rotate(-4deg); }
+      50%      { transform: translateY(-12px) rotate(4deg); }
     }
 
     h1 {
       text-align: center;
-      color: #fff;
-      font-size: 2rem;
+      font-size: 2.1rem;
       font-weight: 800;
-      margin-bottom: 8px;
-      text-shadow: 0 2px 12px rgba(0,0,0,0.4);
+      margin-bottom: 6px;
+      background: linear-gradient(90deg, var(--purple), var(--pink), var(--orange));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
     .subtitle {
       text-align: center;
-      color: #a0c4ff;
-      font-size: 1.05rem;
-      margin-bottom: 32px;
+      color: #6b6b8a;
+      font-size: 1.02rem;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    .strand-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .strand-chip {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 50px;
+      color: #fff;
     }
 
     .info-cards {
       display: grid;
       grid-template-columns: 1fr 1fr 1fr;
       gap: 12px;
-      margin-bottom: 32px;
+      margin-bottom: 26px;
     }
 
     .info-card {
-      background: rgba(255, 255, 255, 0.08);
-      border-radius: 14px;
-      padding: 16px 12px;
+      background: #f5f3ff;
+      border-radius: 16px;
+      padding: 14px 10px;
       text-align: center;
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border: 2px solid #ecebff;
     }
 
-    .info-card .icon { font-size: 28px; margin-bottom: 6px; }
-
+    .info-card .icon { font-size: 26px; margin-bottom: 4px; }
     .info-card .label {
-      color: #cbd5e1;
-      font-size: 0.78rem;
+      color: #8b88a8;
+      font-size: 0.72rem;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      margin-bottom: 4px;
-    }
-
-    .info-card .value {
-      color: #fff;
+      margin-bottom: 3px;
       font-weight: 700;
-      font-size: 1rem;
     }
+    .info-card .value { color: var(--ink); font-weight: 800; font-size: 0.98rem; }
 
-    /* difficulty selector */
-    .difficulty-label {
-      color: #a0c4ff;
+    .section-label {
+      color: #6b6b8a;
       font-size: 0.9rem;
       text-align: center;
-      margin-bottom: 10px;
-      font-weight: 600;
+      margin-bottom: 12px;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
     }
 
-    .difficulty-selector {
+    .count-selector {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       justify-content: center;
-      margin-bottom: 28px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
     }
 
-    .diff-btn {
-      padding: 8px 22px;
-      border-radius: 50px;
-      border: 2px solid rgba(255,255,255,0.2);
-      background: transparent;
-      color: #cbd5e1;
-      font-size: 0.9rem;
-      font-weight: 600;
+    .count-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2px solid #ecebff;
+      background: #f5f3ff;
+      color: #6b6b8a;
+      font-size: 1.05rem;
+      font-weight: 800;
       cursor: pointer;
       transition: all 0.2s;
     }
 
-    .diff-btn:hover { border-color: #60a5fa; color: #fff; }
+    .count-btn:hover { border-color: var(--purple); color: var(--purple); }
 
-    .diff-btn.selected {
-      background: linear-gradient(135deg, #3b82f6, #6366f1);
+    .count-btn.selected {
+      background: linear-gradient(135deg, var(--purple), var(--pink));
       border-color: transparent;
       color: #fff;
-      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.4);
+      box-shadow: 0 4px 14px rgba(106, 92, 255, 0.4);
+      transform: scale(1.08);
+    }
+
+    #player-names {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .name-field {
+      display: flex;
+      align-items: center;
+      background: #f9f9ff;
+      border: 2px solid var(--accent, #ecebff);
+      border-radius: 50px;
+      padding: 6px 6px 6px 14px;
+      gap: 8px;
+    }
+
+    .name-emoji { font-size: 1.2rem; }
+
+    .name-input {
+      border: none;
+      background: transparent;
+      outline: none;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--ink);
+      width: 100%;
+      font-family: inherit;
+      padding: 8px 4px;
     }
 
     /* ── BUTTONS ── */
     .btn-primary {
       display: block;
       width: 100%;
-      padding: 16px;
-      background: linear-gradient(135deg, #f59e0b, #ef4444);
+      padding: 17px;
+      background: linear-gradient(135deg, var(--orange), var(--pink));
       color: #fff;
       border: none;
-      border-radius: 14px;
+      border-radius: 50px;
       font-size: 1.15rem;
       font-weight: 800;
       cursor: pointer;
       transition: transform 0.15s, box-shadow 0.15s;
-      box-shadow: 0 6px 20px rgba(239, 68, 68, 0.35);
+      box-shadow: 0 8px 22px rgba(255, 107, 203, 0.45);
       letter-spacing: 0.03em;
+      font-family: inherit;
     }
 
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 28px rgba(239, 68, 68, 0.45);
-    }
-
+    .btn-primary:hover { transform: translateY(-2px) scale(1.01); box-shadow: 0 12px 28px rgba(255, 107, 203, 0.55); }
     .btn-primary:active { transform: translateY(0); }
 
     /* ── QUIZ SCREEN ── */
@@ -173,65 +234,89 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 20px;
+      margin-bottom: 14px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .turn-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #f5f3ff;
+      border-radius: 50px;
+      padding: 6px 16px 6px 8px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+
+    .turn-badge .avatar {
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      background: var(--purple);
     }
 
     .progress-info {
-      color: #a0c4ff;
-      font-size: 0.9rem;
-      font-weight: 600;
+      color: #8b88a8;
+      font-size: 0.85rem;
+      font-weight: 700;
+      width: 100%;
+      order: 3;
     }
 
     .score-badge {
-      background: linear-gradient(135deg, #f59e0b, #ef4444);
-      color: #fff;
+      background: linear-gradient(135deg, var(--yellow), var(--orange));
+      color: #6b3d00;
       padding: 6px 16px;
       border-radius: 50px;
-      font-weight: 700;
+      font-weight: 800;
       font-size: 0.9rem;
     }
 
     .progress-bar-wrap {
-      background: rgba(255,255,255,0.1);
+      background: #eeeeff;
       border-radius: 50px;
-      height: 8px;
-      margin-bottom: 28px;
+      height: 10px;
+      margin-bottom: 24px;
       overflow: hidden;
     }
 
     .progress-bar {
       height: 100%;
-      background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+      background: linear-gradient(90deg, var(--teal), var(--purple), var(--pink));
       border-radius: 50px;
       transition: width 0.4s ease;
     }
 
     .question-category {
       display: inline-block;
-      background: rgba(99, 102, 241, 0.25);
-      color: #a5b4fc;
-      font-size: 0.75rem;
-      font-weight: 700;
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      padding: 4px 14px;
+      padding: 5px 14px;
       border-radius: 50px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    .question-icon {
+      font-size: 52px;
+      text-align: center;
+      margin-bottom: 8px;
     }
 
     .question-text {
-      color: #fff;
-      font-size: 1.3rem;
-      font-weight: 700;
-      line-height: 1.5;
-      margin-bottom: 28px;
+      color: var(--ink);
+      font-size: 1.28rem;
+      font-weight: 800;
+      line-height: 1.45;
+      margin-bottom: 24px;
       min-height: 60px;
-    }
-
-    .question-flag {
-      font-size: 56px;
       text-align: center;
-      margin-bottom: 12px;
     }
 
     .answers-grid {
@@ -241,37 +326,37 @@
     }
 
     .answer-btn {
-      background: rgba(255, 255, 255, 0.07);
-      border: 2px solid rgba(255, 255, 255, 0.12);
-      border-radius: 14px;
+      background: #f9f9ff;
+      border: 2px solid #ecebff;
+      border-radius: 16px;
       padding: 16px 14px;
-      color: #e2e8f0;
+      color: var(--ink);
       font-size: 1rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       text-align: left;
       transition: all 0.2s;
       line-height: 1.3;
+      font-family: inherit;
     }
 
     .answer-btn:hover:not(:disabled) {
-      background: rgba(99, 102, 241, 0.25);
-      border-color: #6366f1;
-      color: #fff;
+      background: #efeaff;
+      border-color: var(--purple);
       transform: translateY(-2px);
     }
 
     .answer-btn.correct {
-      background: rgba(34, 197, 94, 0.25) !important;
-      border-color: #22c55e !important;
-      color: #86efac !important;
+      background: #dcfce9 !important;
+      border-color: var(--green) !important;
+      color: #1a7a3f !important;
       animation: pulse-green 0.4s ease;
     }
 
     .answer-btn.wrong {
-      background: rgba(239, 68, 68, 0.25) !important;
-      border-color: #ef4444 !important;
-      color: #fca5a5 !important;
+      background: #ffe3e3 !important;
+      border-color: var(--red) !important;
+      color: #b32424 !important;
       animation: shake 0.4s ease;
     }
 
@@ -283,18 +368,17 @@
 
     @keyframes shake {
       0%, 100% { transform: translateX(0); }
-      25%       { transform: translateX(-6px); }
-      75%       { transform: translateX(6px); }
+      25%      { transform: translateX(-6px); }
+      75%      { transform: translateX(6px); }
     }
 
     .answer-btn:disabled { cursor: default; }
 
-    /* feedback bar */
     .feedback-bar {
       margin-top: 20px;
       padding: 14px 20px;
-      border-radius: 12px;
-      font-weight: 700;
+      border-radius: 14px;
+      font-weight: 800;
       font-size: 1rem;
       text-align: center;
       opacity: 0;
@@ -305,150 +389,231 @@
     .feedback-bar.show { opacity: 1; }
 
     .feedback-bar.correct-fb {
-      background: rgba(34, 197, 94, 0.18);
-      color: #86efac;
-      border: 1px solid rgba(34, 197, 94, 0.3);
+      background: #dcfce9;
+      color: #1a7a3f;
+      border: 2px solid #b6f0cf;
     }
 
     .feedback-bar.wrong-fb {
-      background: rgba(239, 68, 68, 0.18);
-      color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.3);
+      background: #ffe3e3;
+      color: #b32424;
+      border: 2px solid #ffc9c9;
     }
 
-    /* ── RESULTS SCREEN ── */
-    .results-icon {
-      font-size: 80px;
+    /* ── HANDOFF SCREEN ── */
+    .handoff-icon {
+      font-size: 64px;
       text-align: center;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
+      animation: bounce 1.2s infinite;
+    }
+
+    .handoff-title {
+      text-align: center;
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+
+    .handoff-sub {
+      text-align: center;
+      color: #6b6b8a;
+      margin-bottom: 22px;
+      font-weight: 600;
+    }
+
+    .handoff-card {
+      background: #f5f3ff;
+      border-radius: 18px;
+      padding: 18px;
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .handoff-card .name { font-weight: 800; font-size: 1.1rem; margin-bottom: 4px; }
+    .handoff-card .score { color: #6b6b8a; font-weight: 700; font-size: 0.95rem; }
+
+    .pass-to {
+      text-align: center;
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 24px;
+      color: var(--ink);
+    }
+
+    .pass-to .avatar-big { font-size: 2.2rem; display: block; margin-bottom: 6px; }
+
+    /* ── LEADERBOARD / RESULTS SCREEN ── */
+    .results-icon {
+      font-size: 76px;
+      text-align: center;
+      margin-bottom: 10px;
     }
 
     .results-title {
       text-align: center;
-      color: #fff;
-      font-size: 1.9rem;
+      font-size: 1.8rem;
       font-weight: 800;
       margin-bottom: 6px;
+      color: var(--ink);
     }
 
     .results-subtitle {
       text-align: center;
-      color: #a0c4ff;
-      margin-bottom: 28px;
+      color: #6b6b8a;
+      margin-bottom: 24px;
       font-size: 1rem;
+      font-weight: 600;
     }
 
     .score-circle {
       width: 140px;
       height: 140px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      background: linear-gradient(135deg, var(--purple), var(--pink));
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      margin: 0 auto 28px;
-      box-shadow: 0 8px 32px rgba(99, 102, 241, 0.45);
+      margin: 0 auto 26px;
+      box-shadow: 0 8px 32px rgba(106, 92, 255, 0.45);
     }
 
-    .score-circle .big-num {
-      color: #fff;
-      font-size: 2.4rem;
-      font-weight: 900;
-      line-height: 1;
-    }
-
-    .score-circle .out-of {
-      color: rgba(255,255,255,0.7);
-      font-size: 0.85rem;
-    }
+    .score-circle .big-num { color: #fff; font-size: 2.4rem; font-weight: 900; line-height: 1; }
+    .score-circle .out-of { color: rgba(255,255,255,0.85); font-size: 0.85rem; }
 
     .stats-row {
       display: grid;
       grid-template-columns: 1fr 1fr 1fr;
       gap: 12px;
-      margin-bottom: 28px;
-    }
-
-    .stat-box {
-      background: rgba(255,255,255,0.07);
-      border-radius: 14px;
-      padding: 16px 10px;
-      text-align: center;
-      border: 1px solid rgba(255,255,255,0.1);
-    }
-
-    .stat-box .s-icon { font-size: 24px; margin-bottom: 6px; }
-    .stat-box .s-label { color: #94a3b8; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; }
-    .stat-box .s-value { color: #fff; font-weight: 800; font-size: 1.15rem; }
-
-    .rank-badge {
-      text-align: center;
-      background: rgba(245, 158, 11, 0.15);
-      border: 1px solid rgba(245, 158, 11, 0.3);
-      border-radius: 14px;
-      padding: 14px;
       margin-bottom: 24px;
     }
 
-    .rank-badge .rank-title { color: #fcd34d; font-weight: 700; font-size: 1.1rem; margin-bottom: 4px; }
-    .rank-badge .rank-desc  { color: #94a3b8; font-size: 0.88rem; }
-
-    .btn-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
+    .stat-box {
+      background: #f5f3ff;
+      border-radius: 14px;
+      padding: 14px 10px;
+      text-align: center;
     }
+
+    .stat-box .s-icon { font-size: 22px; margin-bottom: 4px; }
+    .stat-box .s-label { color: #8b88a8; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 3px; font-weight: 700; }
+    .stat-box .s-value { color: var(--ink); font-weight: 800; font-size: 1.1rem; }
+
+    .leaderboard-list { margin-bottom: 22px; display: flex; flex-direction: column; gap: 10px; }
+
+    .lb-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #f5f3ff;
+      border-radius: 16px;
+      padding: 12px 16px;
+      border: 2px solid transparent;
+    }
+
+    .lb-row.winner {
+      background: linear-gradient(90deg, #fff8e1, #fff1c9);
+      border-color: var(--yellow);
+      box-shadow: 0 6px 18px rgba(255, 217, 61, 0.4);
+    }
+
+    .lb-rank { font-size: 1.3rem; width: 30px; text-align: center; }
+    .lb-avatar { font-size: 1.5rem; }
+    .lb-name { font-weight: 800; flex: 1; color: var(--ink); }
+    .lb-score { font-weight: 800; color: var(--purple); font-size: 1.05rem; }
+
+    .rank-badge {
+      text-align: center;
+      background: #fff8e1;
+      border: 2px solid #ffe58a;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 22px;
+    }
+
+    .rank-badge .rank-title { color: #ad7c00; font-weight: 800; font-size: 1.1rem; margin-bottom: 4px; }
+    .rank-badge .rank-desc  { color: #8b7a4a; font-size: 0.88rem; font-weight: 600; }
+
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 
     .btn-secondary {
       padding: 14px;
-      background: rgba(255,255,255,0.08);
-      border: 2px solid rgba(255,255,255,0.15);
-      border-radius: 14px;
-      color: #e2e8f0;
+      background: #f5f3ff;
+      border: 2px solid #ecebff;
+      border-radius: 50px;
+      color: var(--ink);
       font-size: 1rem;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
       transition: all 0.2s;
+      font-family: inherit;
     }
 
-    .btn-secondary:hover {
-      background: rgba(255,255,255,0.14);
-      border-color: rgba(255,255,255,0.3);
+    .btn-secondary:hover { background: #ecebff; border-color: var(--purple); }
+
+    /* ── CONFETTI ── */
+    #confetti-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 998;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      top: -20px;
+      font-size: 22px;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to { transform: translateY(110vh) rotate(360deg); opacity: 0.9; }
     }
 
     /* ── RESPONSIVE ── */
     @media (max-width: 500px) {
-      .screen { padding: 28px 20px; }
+      .screen { padding: 30px 20px; }
       h1 { font-size: 1.6rem; }
       .answers-grid { grid-template-columns: 1fr; }
       .info-cards { grid-template-columns: 1fr; }
       .stats-row  { grid-template-columns: 1fr; }
       .btn-row    { grid-template-columns: 1fr; }
+      #player-names { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-<!-- fixed mute button – always visible -->
+<div id="confetti-layer"></div>
+
 <button class="mute-btn" onclick="toggleMute()" title="Toggle sound"
-  style="position:fixed;top:16px;right:16px;z-index:999;background:rgba(255,255,255,0.1);
-         border:1px solid rgba(255,255,255,0.2);border-radius:50%;width:42px;height:42px;
+  style="position:fixed;top:16px;right:16px;z-index:999;background:rgba(255,255,255,0.85);
+         border:2px solid #ecebff;border-radius:50%;width:42px;height:42px;
          font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;
-         backdrop-filter:blur(8px);transition:background 0.2s;">🔊</button>
+         transition:background 0.2s;">🔊</button>
 
 <div class="container">
 
-  <!-- ══ WELCOME SCREEN ══ -->
-  <div id="screen-welcome" class="screen active">
-    <div class="welcome-icon">🌍</div>
-    <h1>Countries &amp; Capitals</h1>
-    <p class="subtitle">Test your world geography knowledge!</p>
+  <!-- ══ SETUP SCREEN ══ -->
+  <div id="screen-setup" class="screen active">
+    <div class="welcome-icon">🔬</div>
+    <h1>Grade 5 Science Trivia</h1>
+    <p class="subtitle">Ontario Curriculum Challenge!</p>
+
+    <div class="strand-row">
+      <span class="strand-chip" style="background:#ff6b6b;">🫀 Body Systems</span>
+      <span class="strand-chip" style="background:#4dabf7;">🧪 Matter &amp; Changes</span>
+      <span class="strand-chip" style="background:#ff9f43;">⚙️ Forces &amp; Machines</span>
+      <span class="strand-chip" style="background:#51cf66;">🌎 Energy &amp; Resources</span>
+    </div>
 
     <div class="info-cards">
       <div class="info-card">
         <div class="icon">❓</div>
         <div class="label">Questions</div>
-        <div class="value" id="q-count-display">15</div>
+        <div class="value">10</div>
       </div>
       <div class="info-card">
         <div class="icon">🎯</div>
@@ -456,34 +621,38 @@
         <div class="value">4 Choices</div>
       </div>
       <div class="info-card">
-        <div class="icon">🏆</div>
+        <div class="icon">🎉</div>
         <div class="label">Mode</div>
-        <div class="value">Single Player</div>
+        <div class="value">Multiplayer</div>
       </div>
     </div>
 
-    <div class="difficulty-label">Choose Difficulty</div>
-    <div class="difficulty-selector">
-      <button class="diff-btn selected" data-diff="easy">Easy</button>
-      <button class="diff-btn" data-diff="medium">Medium</button>
-      <button class="diff-btn" data-diff="hard">Hard</button>
-    </div>
+    <div class="section-label">How Many Players?</div>
+    <div class="count-selector" id="count-selector"></div>
 
-    <button class="btn-primary" id="btn-start">🚀 Start Quiz!</button>
+    <div id="player-names"></div>
+
+    <button class="btn-primary" id="btn-start">🚀 Start Game!</button>
   </div>
 
   <!-- ══ QUIZ SCREEN ══ -->
   <div id="screen-quiz" class="screen">
     <div class="quiz-header">
-      <span class="progress-info" id="progress-info">Question 1 of 15</span>
-      <span class="score-badge" id="score-display">Score: 0</span>
+      <span class="turn-badge" id="turn-badge">
+        <span class="avatar" id="turn-avatar">🦄</span>
+        <span id="turn-name">Player 1's Turn</span>
+      </span>
+      <span class="score-badge" id="score-display">⭐ Score: 0</span>
+      <span class="progress-info" id="progress-info">Question 1 of 10</span>
     </div>
     <div class="progress-bar-wrap">
       <div class="progress-bar" id="progress-bar" style="width:0%"></div>
     </div>
 
-    <div class="question-flag" id="question-flag"></div>
-    <div class="question-category" id="question-category">Capital City</div>
+    <div class="question-icon" id="question-icon"></div>
+    <div style="text-align:center;">
+      <div class="question-category" id="question-category">Body Systems</div>
+    </div>
     <div class="question-text" id="question-text"></div>
 
     <div class="answers-grid" id="answers-grid"></div>
@@ -491,43 +660,71 @@
     <div class="feedback-bar" id="feedback-bar"></div>
   </div>
 
-  <!-- ══ RESULTS SCREEN ══ -->
+  <!-- ══ HANDOFF SCREEN ══ -->
+  <div id="screen-handoff" class="screen">
+    <div class="handoff-icon">🙌</div>
+    <div class="handoff-title">Nice Work!</div>
+    <div class="handoff-sub">Here's how that round went:</div>
+
+    <div class="handoff-card">
+      <div class="name" id="handoff-finished-name"></div>
+      <div class="score" id="handoff-finished-score"></div>
+    </div>
+
+    <div class="pass-to">
+      <span class="avatar-big" id="handoff-next-avatar">🦊</span>
+      Pass the device to <span id="handoff-next-name">Player 2</span>!
+    </div>
+
+    <button class="btn-primary" id="btn-ready">👉 I'm Ready!</button>
+  </div>
+
+  <!-- ══ LEADERBOARD / RESULTS SCREEN ══ -->
   <div id="screen-results" class="screen">
-    <div class="results-icon" id="results-icon">🎉</div>
-    <div class="results-title" id="results-title">Fantastic!</div>
-    <div class="results-subtitle" id="results-subtitle">You really know your capitals!</div>
+    <div id="solo-results">
+      <div class="results-icon" id="results-icon">🎉</div>
+      <div class="results-title" id="results-title">Fantastic!</div>
+      <div class="results-subtitle" id="results-subtitle">You really know your science!</div>
 
-    <div class="score-circle">
-      <div class="big-num" id="final-score">0</div>
-      <div class="out-of" id="final-out-of">out of 15</div>
+      <div class="score-circle">
+        <div class="big-num" id="final-score">0</div>
+        <div class="out-of" id="final-out-of">out of 10</div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-box">
+          <div class="s-icon">✅</div>
+          <div class="s-label">Correct</div>
+          <div class="s-value" id="stat-correct">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="s-icon">❌</div>
+          <div class="s-label">Wrong</div>
+          <div class="s-value" id="stat-wrong">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="s-icon">📊</div>
+          <div class="s-label">Accuracy</div>
+          <div class="s-value" id="stat-accuracy">0%</div>
+        </div>
+      </div>
+
+      <div class="rank-badge">
+        <div class="rank-title" id="rank-title">🌟 Science Star</div>
+        <div class="rank-desc" id="rank-desc">Keep exploring the world of science!</div>
+      </div>
     </div>
 
-    <div class="stats-row">
-      <div class="stat-box">
-        <div class="s-icon">✅</div>
-        <div class="s-label">Correct</div>
-        <div class="s-value" id="stat-correct">0</div>
-      </div>
-      <div class="stat-box">
-        <div class="s-icon">❌</div>
-        <div class="s-label">Wrong</div>
-        <div class="s-value" id="stat-wrong">0</div>
-      </div>
-      <div class="stat-box">
-        <div class="s-icon">📊</div>
-        <div class="s-label">Accuracy</div>
-        <div class="s-value" id="stat-accuracy">0%</div>
-      </div>
-    </div>
-
-    <div class="rank-badge">
-      <div class="rank-title" id="rank-title">🌟 World Explorer</div>
-      <div class="rank-desc" id="rank-desc">Keep learning about our amazing world!</div>
+    <div id="multi-leaderboard" style="display:none;">
+      <div class="results-icon">🏆</div>
+      <div class="results-title">Game Over!</div>
+      <div class="results-subtitle" id="lb-subtitle">Here's the final leaderboard:</div>
+      <div class="leaderboard-list" id="leaderboard-list"></div>
     </div>
 
     <div class="btn-row">
-      <button class="btn-secondary" id="btn-same-diff">Play Again</button>
-      <button class="btn-primary" id="btn-menu">Main Menu</button>
+      <button class="btn-secondary" id="btn-play-again">🔁 Play Again</button>
+      <button class="btn-primary" id="btn-menu">🏠 New Game</button>
     </div>
   </div>
 
@@ -535,83 +732,97 @@
 
 <script>
 // ══════════════════════════════════════════════
-//  QUESTION DATA
+//  QUESTION DATA — Ontario Grade 5 Science Curriculum
 // ══════════════════════════════════════════════
+const CAT_META = {
+  body:    { label: "Body Systems",       color: "#ff6b6b" },
+  matter:  { label: "Matter & Changes",   color: "#4dabf7" },
+  forces:  { label: "Forces & Machines",  color: "#ff9f43" },
+  energy:  { label: "Energy & Resources", color: "#51cf66" },
+};
+
 const ALL_QUESTIONS = [
-  // Easy – well-known world capitals
-  { flag:"🇫🇷", q:"What is the capital of France?",       a:"Paris",         wrong:["London","Madrid","Berlin"],              cat:"Capital City", diff:"easy" },
-  { flag:"🇯🇵", q:"What is the capital of Japan?",        a:"Tokyo",         wrong:["Beijing","Seoul","Bangkok"],             cat:"Capital City", diff:"easy" },
-  { flag:"🇦🇺", q:"What is the capital of Australia?",    a:"Canberra",      wrong:["Sydney","Melbourne","Brisbane"],         cat:"Capital City", diff:"easy" },
-  { flag:"🇧🇷", q:"What is the capital of Brazil?",       a:"Brasília",      wrong:["Rio de Janeiro","São Paulo","Salvador"], cat:"Capital City", diff:"easy" },
-  { flag:"🇩🇪", q:"What is the capital of Germany?",      a:"Berlin",        wrong:["Munich","Hamburg","Frankfurt"],          cat:"Capital City", diff:"easy" },
-  { flag:"🇨🇦", q:"What is the capital of Canada?",       a:"Ottawa",        wrong:["Toronto","Vancouver","Montreal"],        cat:"Capital City", diff:"easy" },
-  { flag:"🇮🇹", q:"What is the capital of Italy?",        a:"Rome",          wrong:["Milan","Naples","Venice"],               cat:"Capital City", diff:"easy" },
-  { flag:"🇷🇺", q:"What is the capital of Russia?",       a:"Moscow",        wrong:["St. Petersburg","Novosibirsk","Kazan"],  cat:"Capital City", diff:"easy" },
-  { flag:"🇨🇳", q:"What is the capital of China?",        a:"Beijing",       wrong:["Shanghai","Guangzhou","Shenzhen"],       cat:"Capital City", diff:"easy" },
-  { flag:"🇺🇸", q:"What is the capital of the United States?", a:"Washington D.C.", wrong:["New York","Los Angeles","Chicago"], cat:"Capital City", diff:"easy" },
-  { flag:"🇬🇧", q:"What is the capital of the United Kingdom?", a:"London",  wrong:["Manchester","Edinburgh","Birmingham"],   cat:"Capital City", diff:"easy" },
-  { flag:"🇪🇸", q:"What is the capital of Spain?",        a:"Madrid",        wrong:["Barcelona","Seville","Valencia"],        cat:"Capital City", diff:"easy" },
-  // "Which country" questions – easy
-  { flag:"🗺️",  q:"Paris is the capital of which country?",      a:"France",      wrong:["Italy","Belgium","Switzerland"],       cat:"Which Country", diff:"easy" },
-  { flag:"🗺️",  q:"Tokyo is the capital of which country?",      a:"Japan",       wrong:["China","South Korea","Vietnam"],        cat:"Which Country", diff:"easy" },
-  { flag:"🗺️",  q:"Rome is the capital of which country?",       a:"Italy",       wrong:["Spain","Greece","Portugal"],            cat:"Which Country", diff:"easy" },
-  // Medium – less-obvious capitals
-  { flag:"🇲🇽", q:"What is the capital of Mexico?",        a:"Mexico City",   wrong:["Guadalajara","Monterrey","Puebla"],       cat:"Capital City", diff:"medium" },
-  { flag:"🇿🇦", q:"What is the capital of South Africa?",  a:"Pretoria",      wrong:["Cape Town","Johannesburg","Durban"],      cat:"Capital City", diff:"medium" },
-  { flag:"🇮🇳", q:"What is the capital of India?",         a:"New Delhi",     wrong:["Mumbai","Kolkata","Chennai"],             cat:"Capital City", diff:"medium" },
-  { flag:"🇪🇬", q:"What is the capital of Egypt?",         a:"Cairo",         wrong:["Alexandria","Luxor","Giza"],              cat:"Capital City", diff:"medium" },
-  { flag:"🇰🇪", q:"What is the capital of Kenya?",         a:"Nairobi",       wrong:["Mombasa","Kisumu","Nakuru"],              cat:"Capital City", diff:"medium" },
-  { flag:"🇦🇷", q:"What is the capital of Argentina?",     a:"Buenos Aires",  wrong:["Córdoba","Rosario","Mendoza"],            cat:"Capital City", diff:"medium" },
-  { flag:"🇹🇭", q:"What is the capital of Thailand?",      a:"Bangkok",       wrong:["Chiang Mai","Phuket","Pattaya"],          cat:"Capital City", diff:"medium" },
-  { flag:"🇵🇪", q:"What is the capital of Peru?",          a:"Lima",          wrong:["Cusco","Arequipa","Trujillo"],            cat:"Capital City", diff:"medium" },
-  { flag:"🇳🇬", q:"What is the capital of Nigeria?",       a:"Abuja",         wrong:["Lagos","Kano","Ibadan"],                  cat:"Capital City", diff:"medium" },
-  { flag:"🇵🇰", q:"What is the capital of Pakistan?",      a:"Islamabad",     wrong:["Karachi","Lahore","Peshawar"],            cat:"Capital City", diff:"medium" },
-  { flag:"🇸🇦", q:"What is the capital of Saudi Arabia?",  a:"Riyadh",        wrong:["Jeddah","Mecca","Medina"],               cat:"Capital City", diff:"medium" },
-  { flag:"🇹🇷", q:"What is the capital of Turkey?",        a:"Ankara",        wrong:["Istanbul","Izmir","Bursa"],              cat:"Capital City", diff:"medium" },
-  // "Which country" – medium
-  { flag:"🗺️",  q:"Nairobi is the capital of which country?",    a:"Kenya",        wrong:["Tanzania","Uganda","Ethiopia"],         cat:"Which Country", diff:"medium" },
-  { flag:"🗺️",  q:"Buenos Aires is the capital of which country?", a:"Argentina",  wrong:["Chile","Brazil","Uruguay"],             cat:"Which Country", diff:"medium" },
-  { flag:"🗺️",  q:"Canberra is the capital of which country?",   a:"Australia",   wrong:["New Zealand","Canada","South Africa"],  cat:"Which Country", diff:"medium" },
-  // Hard – tricky or lesser-known capitals
-  { flag:"🇨🇱", q:"What is the capital of Chile?",         a:"Santiago",      wrong:["Valparaíso","Concepción","Antofagasta"],  cat:"Capital City", diff:"hard" },
-  { flag:"🇸🇪", q:"What is the capital of Sweden?",        a:"Stockholm",     wrong:["Oslo","Copenhagen","Helsinki"],           cat:"Capital City", diff:"hard" },
-  { flag:"🇳🇴", q:"What is the capital of Norway?",        a:"Oslo",          wrong:["Bergen","Trondheim","Stavanger"],         cat:"Capital City", diff:"hard" },
-  { flag:"🇳🇿", q:"What is the capital of New Zealand?",   a:"Wellington",    wrong:["Auckland","Christchurch","Hamilton"],     cat:"Capital City", diff:"hard" },
-  { flag:"🇵🇹", q:"What is the capital of Portugal?",      a:"Lisbon",        wrong:["Porto","Faro","Braga"],                   cat:"Capital City", diff:"hard" },
-  { flag:"🇬🇷", q:"What is the capital of Greece?",        a:"Athens",        wrong:["Thessaloniki","Patras","Heraklion"],      cat:"Capital City", diff:"hard" },
-  { flag:"🇺🇦", q:"What is the capital of Ukraine?",       a:"Kyiv",          wrong:["Kharkiv","Odesa","Lviv"],                 cat:"Capital City", diff:"hard" },
-  { flag:"🇲🇦", q:"What is the capital of Morocco?",       a:"Rabat",         wrong:["Casablanca","Marrakesh","Fez"],           cat:"Capital City", diff:"hard" },
-  { flag:"🇮🇩", q:"What is the capital of Indonesia?",     a:"Jakarta",       wrong:["Bali","Surabaya","Bandung"],              cat:"Capital City", diff:"hard" },
-  { flag:"🇵🇭", q:"What is the capital of the Philippines?", a:"Manila",      wrong:["Cebu","Davao","Quezon City"],             cat:"Capital City", diff:"hard" },
-  { flag:"🇨🇴", q:"What is the capital of Colombia?",      a:"Bogotá",        wrong:["Medellín","Cali","Barranquilla"],         cat:"Capital City", diff:"hard" },
-  { flag:"🇻🇳", q:"What is the capital of Vietnam?",       a:"Hanoi",         wrong:["Ho Chi Minh City","Da Nang","Hue"],       cat:"Capital City", diff:"hard" },
-  // "Which country" – hard
-  { flag:"🗺️",  q:"Wellington is the capital of which country?", a:"New Zealand",  wrong:["Australia","Fiji","Papua New Guinea"],  cat:"Which Country", diff:"hard" },
-  { flag:"🗺️",  q:"Rabat is the capital of which country?",      a:"Morocco",      wrong:["Algeria","Tunisia","Libya"],            cat:"Which Country", diff:"hard" },
-  { flag:"🗺️",  q:"Bogotá is the capital of which country?",     a:"Colombia",     wrong:["Venezuela","Ecuador","Peru"],           cat:"Which Country", diff:"hard" },
+  // ── Human Organ Systems ──
+  { icon:"❤️", q:"Which organ pumps blood through your body?", a:"Heart", wrong:["Lungs","Liver","Stomach"], cat:"body" },
+  { icon:"🫁", q:"Which system helps you breathe?", a:"Respiratory system", wrong:["Digestive system","Skeletal system","Nervous system"], cat:"body" },
+  { icon:"🍽️", q:"What is the main job of the digestive system?", a:"Break down food for energy", wrong:["Pump blood through the body","Send messages to muscles","Support and protect the body"], cat:"body" },
+  { icon:"🦴", q:"Which organ system is made mostly of bones?", a:"Skeletal system", wrong:["Muscular system","Circulatory system","Respiratory system"], cat:"body" },
+  { icon:"🧠", q:"Which organ controls your whole body and sends messages?", a:"Brain", wrong:["Heart","Stomach","Kidney"], cat:"body" },
+  { icon:"🦴", q:"About how many bones are in an adult human body?", a:"206", wrong:["106","306","450"], cat:"body" },
+  { icon:"💨", q:"What gas do your lungs take in from the air that your body needs?", a:"Oxygen", wrong:["Carbon dioxide","Nitrogen","Helium"], cat:"body" },
+  { icon:"💪", q:"Which system works with your bones to help you move?", a:"Muscular system", wrong:["Digestive system","Circulatory system","Nervous system"], cat:"body" },
+  { icon:"🧴", q:"What is the largest organ of the human body?", a:"Skin", wrong:["Liver","Heart","Brain"], cat:"body" },
+  { icon:"🫘", q:"Which organ filters waste out of your blood?", a:"Kidney", wrong:["Lungs","Stomach","Brain"], cat:"body" },
+  { icon:"🩸", q:"What carries oxygen and nutrients around your body?", a:"Blood", wrong:["Water","Air","Food"], cat:"body" },
+  { icon:"⚡", q:"Which organ system includes your brain, spinal cord, and nerves?", a:"Nervous system", wrong:["Digestive system","Circulatory system","Skeletal system"], cat:"body" },
+
+  // ── Properties of and Changes in Matter ──
+  { icon:"🧊", q:"Ice changing into water is an example of what kind of change?", a:"Melting", wrong:["Freezing","Evaporating","Burning"], cat:"matter" },
+  { icon:"💧", q:"What is it called when a liquid turns into a gas?", a:"Evaporation", wrong:["Condensation","Freezing","Melting"], cat:"matter" },
+  { icon:"☁️", q:"What is it called when a gas turns into a liquid?", a:"Condensation", wrong:["Evaporation","Melting","Freezing"], cat:"matter" },
+  { icon:"🪵", q:"Which of these is a solid at room temperature?", a:"Wood", wrong:["Water","Air","Steam"], cat:"matter" },
+  { icon:"🔥", q:"What usually happens to matter when it is heated?", a:"It expands", wrong:["It disappears","It turns invisible","It shrinks"], cat:"matter" },
+  { icon:"🏖️", q:"Mixing sand and water together is an example of what kind of change?", a:"A physical change", wrong:["A chemical change","A nuclear change","No change at all"], cat:"matter" },
+  { icon:"🔥", q:"Burning wood is an example of what kind of change?", a:"A chemical change", wrong:["A physical change","Freezing","Melting"], cat:"matter" },
+  { icon:"💨", q:"Which state of matter has no fixed shape and no fixed volume?", a:"Gas", wrong:["Solid","Liquid","Crystal"], cat:"matter" },
+  { icon:"🥤", q:"Which state of matter has a fixed volume but takes the shape of its container?", a:"Liquid", wrong:["Solid","Gas","Vapour"], cat:"matter" },
+  { icon:"🧱", q:"Which state of matter has a fixed shape and a fixed volume?", a:"Solid", wrong:["Liquid","Gas","Vapour"], cat:"matter" },
+  { icon:"📦", q:"Which property of matter describes how much space something takes up?", a:"Volume", wrong:["Mass","Temperature","Colour"], cat:"matter" },
+  { icon:"⚖️", q:"Which property of matter describes how much matter is in an object?", a:"Mass", wrong:["Volume","Temperature","Density"], cat:"matter" },
+
+  // ── Forces Acting on Structures and Mechanisms ──
+  { icon:"🔧", q:"A simple machine that is a bar used to lift a heavy object is called a…", a:"Lever", wrong:["Pulley","Wheel","Wedge"], cat:"forces" },
+  { icon:"🪢", q:"Which simple machine uses a rope and a wheel to help lift things?", a:"Pulley", wrong:["Lever","Screw","Ramp"], cat:"forces" },
+  { icon:"📐", q:"A ramp that helps you move things to a higher place is called a(n)…", a:"Inclined plane", wrong:["Lever","Gear","Pulley"], cat:"forces" },
+  { icon:"🌎", q:"What force pulls objects toward the Earth?", a:"Gravity", wrong:["Friction","Magnetism","Tension"], cat:"forces" },
+  { icon:"🤚", q:"What force slows down moving objects when two surfaces rub together?", a:"Friction", wrong:["Gravity","Tension","Push"], cat:"forces" },
+  { icon:"⚙️", q:"Two or more simple machines working together form a…", a:"Compound machine", wrong:["Complex machine","Motor","Engine"], cat:"forces" },
+  { icon:"🚪", q:"What do we call a simple machine with a rod through the centre of a wheel, like a doorknob?", a:"Wheel and axle", wrong:["Pulley","Gear","Lever"], cat:"forces" },
+  { icon:"⚙️", q:"Round toothed wheels that turn together to transfer motion are called…", a:"Gears", wrong:["Pulleys","Levers","Wedges"], cat:"forces" },
+  { icon:"🪓", q:"An axe blade or a doorstop is an example of which simple machine?", a:"Wedge", wrong:["Lever","Pulley","Screw"], cat:"forces" },
+  { icon:"👋", q:"What do we call a push or a pull on an object?", a:"A force", wrong:["Energy","Mass","Motion"], cat:"forces" },
+  { icon:"⚖️", q:"In a lever, the fixed point that it pivots on is called the…", a:"Fulcrum", wrong:["Axle","Load","Effort"], cat:"forces" },
+  { icon:"🏛️", q:"Which simple machine likely helped ancient builders drag heavy stones up to build structures?", a:"Inclined plane", wrong:["Pulley","Gear","Screw"], cat:"forces" },
+
+  // ── Conservation of Energy and Resources ──
+  { icon:"☀️", q:"Which of these is a renewable source of energy?", a:"Solar (sunlight)", wrong:["Coal","Oil","Natural gas"], cat:"energy" },
+  { icon:"⛏️", q:"Which of these is a non-renewable source of energy?", a:"Coal", wrong:["Wind","Solar","Hydro (water)"], cat:"energy" },
+  { icon:"🌱", q:"What do we call it when we use less energy or resources to help protect the environment?", a:"Conservation", wrong:["Pollution","Consumption","Production"], cat:"energy" },
+  { icon:"💡", q:"Turning off lights when you leave a room helps to…", a:"Conserve energy", wrong:["Waste energy","Create energy","Increase pollution"], cat:"energy" },
+  { icon:"💧", q:"Which renewable resource uses the power of moving water to make electricity?", a:"Hydroelectric power", wrong:["Coal power","Oil power","Natural gas power"], cat:"energy" },
+  { icon:"♻️", q:"What are natural resources that can be replaced in a short amount of time called?", a:"Renewable resources", wrong:["Non-renewable resources","Fossil fuels","Minerals"], cat:"energy" },
+  { icon:"⏳", q:"What are natural resources that take millions of years to form and cannot be replaced quickly called?", a:"Non-renewable resources", wrong:["Renewable resources","Recyclable resources","Solar resources"], cat:"energy" },
+  { icon:"🔄", q:"Which of the 3 R's means using something again instead of throwing it away?", a:"Reuse", wrong:["Reduce","Recycle","Repair"], cat:"energy" },
+  { icon:"📉", q:"Which of the 3 R's means using less of something in the first place?", a:"Reduce", wrong:["Reuse","Recycle","Repair"], cat:"energy" },
+  { icon:"🔁", q:"Which of the 3 R's means turning old materials into new products?", a:"Recycle", wrong:["Reduce","Reuse","Repair"], cat:"energy" },
+  { icon:"☀️", q:"What is the sun an example of?", a:"A renewable energy source", wrong:["A non-renewable energy source","A fossil fuel","A mineral"], cat:"energy" },
+  { icon:"🌍", q:"Why is it important to conserve energy and resources?", a:"To protect the environment for the future", wrong:["To make things more expensive","To use more electricity","To create more pollution"], cat:"energy" },
 ];
 
 // ══════════════════════════════════════════════
 //  CONFIG
 // ══════════════════════════════════════════════
-const QUESTIONS_PER_QUIZ = 15;
+const QUESTIONS_PER_QUIZ = 10;
+const PLAYER_EMOJIS = ['🦄','🐯','🐸','🦊','🐼','🦁'];
+const PLAYER_COLORS = ['#ff6bcb','#4dabf7','#51cf66','#ff9f43','#6a5cff','#ff6b6b'];
 
 const RANKS = [
-  { min: 0.9,  title:"🌟 World Explorer",     desc:"Outstanding! You're a geography genius!" },
-  { min: 0.75, title:"🌎 Globe Trotter",       desc:"Great job! You know the world really well!" },
-  { min: 0.6,  title:"🗺️ Map Reader",          desc:"Nice work! Keep exploring the world!" },
-  { min: 0.4,  title:"✈️ Curious Traveller",   desc:"Good effort! Practice makes perfect!" },
-  { min: 0,    title:"🌱 Young Adventurer",    desc:"Keep going — every explorer starts somewhere!" },
+  { min: 0.9,  title:"🌟 Science Superstar", desc:"Outstanding! You're a true science whiz!" },
+  { min: 0.75, title:"🔬 Lab Legend",        desc:"Great job! You really know your science!" },
+  { min: 0.6,  title:"🧪 Curious Scientist", desc:"Nice work! Keep exploring science!" },
+  { min: 0.4,  title:"🌱 Budding Explorer",  desc:"Good effort! Practice makes perfect!" },
+  { min: 0,    title:"🔍 Junior Investigator", desc:"Keep going — every scientist starts somewhere!" },
 ];
 
 // ══════════════════════════════════════════════
 //  STATE
 // ══════════════════════════════════════════════
-let selectedDiff   = "easy";
-let quizQuestions  = [];
-let currentIndex   = 0;
-let score          = 0;
-let answered       = false;
+let numPlayers = 2;
+let players = [];
+let currentPlayerIndex = 0;
+let quizQuestions = [];
+let currentQuestionIndex = 0;
+let answered = false;
 
 // ══════════════════════════════════════════════
 //  HELPERS
@@ -630,53 +841,108 @@ function showScreen(id) {
   document.getElementById(id).classList.add('active');
 }
 
-function buildQuiz(diff) {
-  const pool = ALL_QUESTIONS.filter(q => q.diff === diff);
-  const shuffled = shuffle(pool);
-  return shuffled.slice(0, Math.min(QUESTIONS_PER_QUIZ, shuffled.length));
+// ══════════════════════════════════════════════
+//  SETUP SCREEN
+// ══════════════════════════════════════════════
+function renderCountSelector() {
+  const wrap = document.getElementById('count-selector');
+  wrap.innerHTML = '';
+  for (let i = 1; i <= 6; i++) {
+    const btn = document.createElement('button');
+    btn.className = 'count-btn' + (i === numPlayers ? ' selected' : '');
+    btn.textContent = i;
+    btn.addEventListener('click', () => {
+      numPlayers = i;
+      renderCountSelector();
+      renderNameInputs();
+    });
+    wrap.appendChild(btn);
+  }
+}
+
+function renderNameInputs() {
+  const wrap = document.getElementById('player-names');
+  const prevValues = Array.from(wrap.querySelectorAll('input')).map(i => i.value);
+  wrap.innerHTML = '';
+  for (let i = 0; i < numPlayers; i++) {
+    const field = document.createElement('div');
+    field.className = 'name-field';
+    field.style.setProperty('--accent', PLAYER_COLORS[i % PLAYER_COLORS.length]);
+
+    const emoji = document.createElement('span');
+    emoji.className = 'name-emoji';
+    emoji.textContent = PLAYER_EMOJIS[i % PLAYER_EMOJIS.length];
+
+    const input = document.createElement('input');
+    input.type = 'text';
+    input.maxLength = 14;
+    input.placeholder = `Player ${i + 1}`;
+    input.value = prevValues[i] || '';
+    input.className = 'name-input';
+
+    field.appendChild(emoji);
+    field.appendChild(input);
+    wrap.appendChild(field);
+  }
+}
+
+function startGame() {
+  const inputs = document.querySelectorAll('#player-names .name-input');
+  players = Array.from(inputs).map((input, i) => ({
+    name: input.value.trim() || `Player ${i + 1}`,
+    score: 0,
+    emoji: PLAYER_EMOJIS[i % PLAYER_EMOJIS.length],
+    color: PLAYER_COLORS[i % PLAYER_COLORS.length],
+  }));
+
+  quizQuestions = shuffle(ALL_QUESTIONS).slice(0, QUESTIONS_PER_QUIZ);
+  startPlayerTurn(0);
 }
 
 // ══════════════════════════════════════════════
 //  QUIZ LOGIC
 // ══════════════════════════════════════════════
-function startQuiz() {
-  quizQuestions = buildQuiz(selectedDiff);
-  currentIndex  = 0;
-  score         = 0;
-  document.getElementById('q-count-display').textContent = quizQuestions.length;
+function startPlayerTurn(index) {
+  currentPlayerIndex = index;
+  currentQuestionIndex = 0;
+  players[index].score = 0;
   showScreen('screen-quiz');
   renderQuestion();
 }
 
 function renderQuestion() {
-  const q    = quizQuestions[currentIndex];
+  const q = quizQuestions[currentQuestionIndex];
   const total = quizQuestions.length;
-  answered   = false;
+  const player = players[currentPlayerIndex];
+  answered = false;
 
-  // header
-  document.getElementById('progress-info').textContent  = `Question ${currentIndex + 1} of ${total}`;
-  document.getElementById('score-display').textContent  = `Score: ${score}`;
-  document.getElementById('progress-bar').style.width   = `${(currentIndex / total) * 100}%`;
+  document.getElementById('turn-avatar').textContent = player.emoji;
+  document.getElementById('turn-avatar').style.background = player.color;
+  document.getElementById('turn-name').textContent = `${player.name}'s Turn`;
+  document.getElementById('progress-info').textContent = `Question ${currentQuestionIndex + 1} of ${total}`;
+  document.getElementById('score-display').textContent = `⭐ Score: ${player.score}`;
+  document.getElementById('progress-bar').style.width = `${(currentQuestionIndex / total) * 100}%`;
 
-  // question
-  document.getElementById('question-flag').textContent     = q.flag;
-  document.getElementById('question-category').textContent = q.cat;
-  document.getElementById('question-text').textContent     = q.q;
+  const meta = CAT_META[q.cat];
+  const catEl = document.getElementById('question-category');
+  catEl.textContent = meta.label;
+  catEl.style.background = meta.color;
 
-  // answers
+  document.getElementById('question-icon').textContent = q.icon;
+  document.getElementById('question-text').textContent = q.q;
+
   const options = shuffle([q.a, ...q.wrong]);
-  const grid    = document.getElementById('answers-grid');
+  const grid = document.getElementById('answers-grid');
   grid.innerHTML = '';
 
   options.forEach(opt => {
     const btn = document.createElement('button');
-    btn.className   = 'answer-btn';
+    btn.className = 'answer-btn';
     btn.textContent = opt;
     btn.addEventListener('click', () => handleAnswer(btn, opt, q.a));
     grid.appendChild(btn);
   });
 
-  // feedback
   const fb = document.getElementById('feedback-bar');
   fb.className = 'feedback-bar';
   fb.textContent = '';
@@ -690,74 +956,159 @@ function handleAnswer(btn, chosen, correct) {
   allBtns.forEach(b => b.disabled = true);
 
   const fb = document.getElementById('feedback-bar');
+  const player = players[currentPlayerIndex];
 
   if (chosen === correct) {
-    score++;
+    player.score++;
     btn.classList.add('correct');
-    fb.className   = 'feedback-bar correct-fb show';
+    fb.className = 'feedback-bar correct-fb show';
     fb.textContent = '✅ Correct! Well done!';
     playCorrect();
   } else {
     btn.classList.add('wrong');
-    // highlight correct answer
     allBtns.forEach(b => { if (b.textContent === correct) b.classList.add('correct'); });
-    fb.className   = 'feedback-bar wrong-fb show';
+    fb.className = 'feedback-bar wrong-fb show';
     fb.textContent = `❌ Not quite! The answer is ${correct}.`;
     playWrong();
   }
 
-  document.getElementById('score-display').textContent = `Score: ${score}`;
+  document.getElementById('score-display').textContent = `⭐ Score: ${player.score}`;
 
   setTimeout(() => {
-    currentIndex++;
-    if (currentIndex < quizQuestions.length) {
+    currentQuestionIndex++;
+    if (currentQuestionIndex < quizQuestions.length) {
       renderQuestion();
     } else {
-      showResults();
+      document.getElementById('progress-bar').style.width = '100%';
+      if (currentPlayerIndex < players.length - 1) {
+        showHandoff();
+      } else {
+        showResults();
+      }
     }
   }, 1600);
 }
 
 // ══════════════════════════════════════════════
-//  RESULTS
+//  HANDOFF (multiplayer turn switch)
+// ══════════════════════════════════════════════
+function showHandoff() {
+  const finished = players[currentPlayerIndex];
+  const next = players[currentPlayerIndex + 1];
+  const total = quizQuestions.length;
+
+  document.getElementById('handoff-finished-name').textContent = `${finished.emoji} ${finished.name}`;
+  document.getElementById('handoff-finished-score').textContent = `Scored ${finished.score} out of ${total}`;
+  document.getElementById('handoff-next-avatar').textContent = next.emoji;
+  document.getElementById('handoff-next-name').textContent = next.name;
+
+  showScreen('screen-handoff');
+}
+
+// ══════════════════════════════════════════════
+//  RESULTS / LEADERBOARD
 // ══════════════════════════════════════════════
 function showResults() {
-  const total    = quizQuestions.length;
-  const wrong    = total - score;
-  const pct      = score / total;
-  const accuracy = Math.round(pct * 100);
+  const total = quizQuestions.length;
 
-  // score circle
-  document.getElementById('final-score').textContent  = score;
-  document.getElementById('final-out-of').textContent = `out of ${total}`;
+  if (players.length === 1) {
+    document.getElementById('solo-results').style.display = 'block';
+    document.getElementById('multi-leaderboard').style.display = 'none';
 
-  // stats
-  document.getElementById('stat-correct').textContent  = score;
-  document.getElementById('stat-wrong').textContent    = wrong;
-  document.getElementById('stat-accuracy').textContent = `${accuracy}%`;
+    const score = players[0].score;
+    const wrong = total - score;
+    const pct = score / total;
+    const accuracy = Math.round(pct * 100);
 
-  // rank
-  const rank = RANKS.find(r => pct >= r.min);
-  document.getElementById('rank-title').textContent = rank.title;
-  document.getElementById('rank-desc').textContent  = rank.desc;
+    document.getElementById('final-score').textContent = score;
+    document.getElementById('final-out-of').textContent = `out of ${total}`;
+    document.getElementById('stat-correct').textContent = score;
+    document.getElementById('stat-wrong').textContent = wrong;
+    document.getElementById('stat-accuracy').textContent = `${accuracy}%`;
 
-  // icon & title
-  let icon, title, sub;
-  if (pct >= 0.9)       { icon = "🎉"; title = "Incredible!";   sub = "You're a geography champion!"; }
-  else if (pct >= 0.75) { icon = "🌟"; title = "Fantastic!";    sub = "You really know your capitals!"; }
-  else if (pct >= 0.6)  { icon = "👏"; title = "Well Done!";    sub = "Nice geography knowledge!"; }
-  else if (pct >= 0.4)  { icon = "💪"; title = "Good Try!";     sub = "Keep exploring the world!"; }
-  else                  { icon = "🌱"; title = "Keep Learning!"; sub = "Every explorer starts somewhere!"; }
+    const rank = RANKS.find(r => pct >= r.min);
+    document.getElementById('rank-title').textContent = rank.title;
+    document.getElementById('rank-desc').textContent = rank.desc;
 
-  document.getElementById('results-icon').textContent    = icon;
-  document.getElementById('results-title').textContent   = title;
-  document.getElementById('results-subtitle').textContent = sub;
+    let icon, title, sub;
+    if (pct >= 0.9)       { icon = "🎉"; title = "Incredible!";    sub = "You're a science champion!"; }
+    else if (pct >= 0.75) { icon = "🌟"; title = "Fantastic!";     sub = "You really know your science!"; }
+    else if (pct >= 0.6)  { icon = "👏"; title = "Well Done!";     sub = "Nice science knowledge!"; }
+    else if (pct >= 0.4)  { icon = "💪"; title = "Good Try!";      sub = "Keep exploring science!"; }
+    else                  { icon = "🌱"; title = "Keep Learning!"; sub = "Every scientist starts somewhere!"; }
 
-  // progress bar to 100%
-  document.getElementById('progress-bar').style.width = '100%';
+    document.getElementById('results-icon').textContent = icon;
+    document.getElementById('results-title').textContent = title;
+    document.getElementById('results-subtitle').textContent = sub;
+
+    if (pct >= 0.75) launchConfetti();
+  } else {
+    document.getElementById('solo-results').style.display = 'none';
+    document.getElementById('multi-leaderboard').style.display = 'block';
+
+    const ranked = [...players].sort((a, b) => b.score - a.score);
+    const topScore = ranked[0].score;
+    const medals = ['🥇', '🥈', '🥉'];
+
+    const list = document.getElementById('leaderboard-list');
+    list.innerHTML = '';
+
+    ranked.forEach((p, i) => {
+      const row = document.createElement('div');
+      row.className = 'lb-row' + (p.score === topScore ? ' winner' : '');
+
+      const rank = document.createElement('span');
+      rank.className = 'lb-rank';
+      rank.textContent = i < 3 ? medals[i] : `${i + 1}`;
+
+      const avatar = document.createElement('span');
+      avatar.className = 'lb-avatar';
+      avatar.textContent = p.emoji;
+
+      const name = document.createElement('span');
+      name.className = 'lb-name';
+      name.textContent = p.name;
+
+      const score = document.createElement('span');
+      score.className = 'lb-score';
+      score.textContent = `${p.score} / ${total}`;
+
+      row.appendChild(rank);
+      row.appendChild(avatar);
+      row.appendChild(name);
+      row.appendChild(score);
+      list.appendChild(row);
+    });
+
+    const winners = ranked.filter(p => p.score === topScore);
+    const names = winners.map(p => p.name).join(' & ');
+    document.getElementById('lb-subtitle').textContent =
+      winners.length > 1 ? `It's a tie! 🎉 ${names} share the crown!` : `🎉 ${names} wins the round!`;
+
+    launchConfetti();
+  }
 
   showScreen('screen-results');
   playVictory();
+}
+
+// ══════════════════════════════════════════════
+//  CONFETTI
+// ══════════════════════════════════════════════
+function launchConfetti() {
+  const layer = document.getElementById('confetti-layer');
+  layer.innerHTML = '';
+  const pieces = ['🎉', '✨', '🎊', '⭐', '🥳'];
+  for (let i = 0; i < 26; i++) {
+    const span = document.createElement('span');
+    span.className = 'confetti-piece';
+    span.textContent = pieces[Math.floor(Math.random() * pieces.length)];
+    span.style.left = `${Math.random() * 100}vw`;
+    span.style.animationDuration = `${2 + Math.random() * 2}s`;
+    span.style.animationDelay = `${Math.random() * 0.6}s`;
+    layer.appendChild(span);
+  }
+  setTimeout(() => { layer.innerHTML = ''; }, 4500);
 }
 
 // ══════════════════════════════════════════════
@@ -771,7 +1122,6 @@ function getCtx() {
   return audioCtx;
 }
 
-/* --- low-level helpers --- */
 function playTone(freq, startTime, dur, type = 'sine', gainVal = 0.4, ctx) {
   const osc  = ctx.createOscillator();
   const gain = ctx.createGain();
@@ -799,51 +1149,42 @@ function playFreqSweep(startFreq, endFreq, startTime, dur, type = 'sine', gainVa
   osc.stop(startTime + dur + 0.01);
 }
 
-/* --- correct sound variants --- */
-function soundCorrect1(ctx) { // ascending chime  C5→E5→G5
+function soundCorrect1(ctx) {
   const t = ctx.currentTime;
   [[523,0],[659,0.12],[784,0.24]].forEach(([f,d]) => playTone(f, t+d, 0.22, 'sine', 0.38, ctx));
 }
-
-function soundCorrect2(ctx) { // sparkle sweep + ping
+function soundCorrect2(ctx) {
   const t = ctx.currentTime;
   playFreqSweep(400, 1200, t, 0.18, 'sine', 0.3, ctx);
   playTone(1047, t+0.2, 0.25, 'sine', 0.4, ctx);
 }
-
-function soundCorrect3(ctx) { // happy 4-note fanfare  C5→E5→G5→C6
+function soundCorrect3(ctx) {
   const t = ctx.currentTime;
   [[523,0],[659,0.1],[784,0.2],[1047,0.32]].forEach(([f,d]) => playTone(f, t+d, 0.18, 'triangle', 0.4, ctx));
 }
-
-function soundCorrect4(ctx) { // bouncy pop  (two quick sine bursts)
+function soundCorrect4(ctx) {
   const t = ctx.currentTime;
   playFreqSweep(600, 900, t, 0.08, 'sine', 0.35, ctx);
   playFreqSweep(700, 1100, t+0.12, 0.1, 'sine', 0.35, ctx);
   playTone(880, t+0.25, 0.2, 'sine', 0.35, ctx);
 }
-
 const correctSounds = [soundCorrect1, soundCorrect2, soundCorrect3, soundCorrect4];
 
-/* --- wrong sound variants --- */
-function soundWrong1(ctx) { // classic buzzer
+function soundWrong1(ctx) {
   const t = ctx.currentTime;
   playTone(180, t, 0.4, 'sawtooth', 0.25, ctx);
   playTone(140, t+0.1, 0.35, 'sawtooth', 0.2, ctx);
 }
-
-function soundWrong2(ctx) { // womp-womp descending trombone
+function soundWrong2(ctx) {
   const t = ctx.currentTime;
   playFreqSweep(440, 300, t,      0.22, 'sawtooth', 0.22, ctx);
   playFreqSweep(300, 180, t+0.22, 0.25, 'sawtooth', 0.22, ctx);
 }
-
-function soundWrong3(ctx) { // quick descending blip
+function soundWrong3(ctx) {
   const t = ctx.currentTime;
   playFreqSweep(600, 200, t, 0.3, 'square', 0.18, ctx);
 }
-
-function soundWrong4(ctx) { // cartoon boing (sine warble)
+function soundWrong4(ctx) {
   const t = ctx.currentTime;
   const osc  = ctx.createOscillator();
   const lfo  = ctx.createOscillator();
@@ -863,13 +1204,10 @@ function soundWrong4(ctx) { // cartoon boing (sine warble)
   lfo.start(t); lfo.stop(t + 0.55);
   osc.start(t); osc.stop(t + 0.55);
 }
-
 const wrongSounds = [soundWrong1, soundWrong2, soundWrong3, soundWrong4];
 
-/* --- quiz complete fanfare --- */
 function soundVictory(ctx) {
   const t = ctx.currentTime;
-  // melody: C5 E5 G5 E5 G5 C6
   [[523,0],[659,0.12],[784,0.24],[659,0.36],[784,0.48],[1047,0.62]].forEach(([f,d]) =>
     playTone(f, t+d, 0.2, 'triangle', 0.38, ctx)
   );
@@ -898,7 +1236,6 @@ async function playVictory() {
   soundVictory(ctx);
 }
 
-/* ── mute button ── */
 function toggleMute() {
   muted = !muted;
   document.querySelectorAll('.mute-btn').forEach(b => b.textContent = muted ? '🔇' : '🔊');
@@ -907,23 +1244,22 @@ function toggleMute() {
 // ══════════════════════════════════════════════
 //  EVENT LISTENERS
 // ══════════════════════════════════════════════
-document.querySelectorAll('.diff-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.diff-btn').forEach(b => b.classList.remove('selected'));
-    btn.classList.add('selected');
-    selectedDiff = btn.dataset.diff;
-  });
+renderCountSelector();
+renderNameInputs();
+
+document.getElementById('btn-start').addEventListener('click', () => { getCtx(); startGame(); });
+
+document.getElementById('btn-ready').addEventListener('click', () => {
+  startPlayerTurn(currentPlayerIndex + 1);
 });
 
-document.getElementById('btn-start').addEventListener('click', () => { getCtx(); startQuiz(); });
-
-
-document.getElementById('btn-same-diff').addEventListener('click', () => {
-  startQuiz(); // same difficulty
+document.getElementById('btn-play-again').addEventListener('click', () => {
+  quizQuestions = shuffle(ALL_QUESTIONS).slice(0, QUESTIONS_PER_QUIZ);
+  startPlayerTurn(0);
 });
 
 document.getElementById('btn-menu').addEventListener('click', () => {
-  showScreen('screen-welcome');
+  showScreen('screen-setup');
 });
 </script>
 </body>
